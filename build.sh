@@ -9,6 +9,7 @@ KEYSTORE_DIR="$ROOT_DIR/keystore"
 KEYSTORE_FILE="${KEYSTORE_FILE:-$KEYSTORE_DIR/darkmodetoggle.keystore}"
 KEY_ALIAS="${KEY_ALIAS:-darkmodetoggle}"
 KEY_PASS="${KEY_PASS:-darkmodetoggle}"
+KEYSTORE_PASS="${KEYSTORE_PASS:-$KEY_PASS}"
 
 # Locate Android SDK (Debian apt default or ANDROID_HOME / ANDROID_SDK_ROOT)
 SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/lib/android-sdk}}"
@@ -84,7 +85,7 @@ if [[ ! -f "$KEYSTORE_FILE" ]]; then
     echo "Generating local signing keystore at $KEYSTORE_FILE"
     keytool -genkeypair \
         -keystore "$KEYSTORE_FILE" \
-        -storepass "$KEY_PASS" \
+        -storepass "$KEYSTORE_PASS" \
         -keypass "$KEY_PASS" \
         -alias "$KEY_ALIAS" \
         -keyalg RSA \
@@ -98,7 +99,7 @@ OUT_APK="$DIST_DIR/DarkModeToggle.apk"
 "$APKSIGNER" sign \
     --ks "$KEYSTORE_FILE" \
     --ks-key-alias "$KEY_ALIAS" \
-    --ks-pass "pass:$KEY_PASS" \
+    --ks-pass "pass:$KEYSTORE_PASS" \
     --key-pass "pass:$KEY_PASS" \
     --out "$OUT_APK" \
     "$BUILD_DIR/aligned.apk"
